@@ -1,6 +1,7 @@
 package com.example.springboot03.enum01;
 
 import com.baomidou.mybatisplus.annotation.EnumValue;
+import com.fasterxml.jackson.annotation.JsonValue;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -18,6 +19,7 @@ public enum SexEnum {
     /**
      * 在需要存储数据库的属性上添加@EnumValue注解，在需要前端展示的属性上添加@JsonValue注解；
      */
+    @JsonValue
     private final Integer code;
 
     @EnumValue

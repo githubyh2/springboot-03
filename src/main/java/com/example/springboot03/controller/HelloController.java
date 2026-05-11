@@ -1,5 +1,6 @@
 package com.example.springboot03.controller;
 
+import com.baomidou.dynamic.datasource.annotation.DS;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 import com.example.springboot03.bean.AesTestEntity;
 import com.example.springboot03.enum01.SexEnum;
@@ -30,6 +31,7 @@ public class HelloController {
         return "hello,springboot!!!!";
     }
 
+    @DS("slave")
     @PostMapping("/insert")
     public Integer insertTest(AesTestEntity aesTestEntity) throws Exception {
 
@@ -46,6 +48,7 @@ public class HelloController {
         return aesTestService.addAes(aesTestEntity);
     }
 
+    @DS("slave")
     @PostMapping("/query")
     public AesTestEntity get(Long userId) throws Exception {
         AesTestEntity aesTestEntity = aesTestService.getById(userId);
@@ -56,6 +59,7 @@ public class HelloController {
 
     }
 
+    @DS("slave")
     @PostMapping("/delete")
     public Boolean deleteTest(Long userId) {
         return aesTestService.removeById(userId);
